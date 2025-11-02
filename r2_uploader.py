@@ -153,14 +153,13 @@ class R2Uploader:
             # Create progress callback
             progress = ProgressPercentage(os.path.basename(local_path), file_size)
 
-            # Upload file with public-read ACL
+            # Upload file (R2 uses bucket-level public access, not object ACLs)
             self.s3_client.upload_file(
                 local_path,
                 self.bucket_name,
                 remote_path,
                 ExtraArgs={
-                    'ContentType': content_type,
-                    'ACL': 'public-read'
+                    'ContentType': content_type
                 },
                 Callback=progress
             )

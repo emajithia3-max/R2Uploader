@@ -72,10 +72,28 @@ quick_start.bat
    - Click "Create API Token"
    - **Save the Access Key ID and Secret Access Key** (you won't see them again!)
 
-5. **Enable Public Access** (if needed):
-   - Go to your bucket settings
-   - Under "Public access", enable public URL access
+5. **Enable Public Access** (REQUIRED for public URLs):
+   - Go to your bucket in R2 dashboard
+   - Click the bucket name
+   - Click **"Settings"** tab
+   - Scroll to **"Public access"** section
+   - Click **"Allow Access"** button
+   - Confirm that you want to make objects publicly accessible
    - Your public domain will be shown (e.g., `pub-xxxxx.r2.dev`)
+   - **Important**: All objects in the bucket will be publicly readable at the pub-xxxxx.r2.dev domain
+
+## Important: Public Access Setup
+
+**Before uploading files**, you MUST enable public access on your bucket:
+
+1. In R2 Dashboard, click your bucket name
+2. Go to Settings → Public access
+3. Click "Allow Access" or "Enable public access"
+4. Accept the confirmation dialog
+
+Without this, you'll get **401 Unauthorized** errors when trying to access uploaded files via public URLs.
+
+R2 uses **bucket-level** public access (not per-file permissions like S3 ACLs). Once enabled, all files in the bucket are publicly accessible.
 
 ## Usage
 
